@@ -1,7 +1,7 @@
 import { state } from "./state.js"
 import { profileImages } from "./db.js"
 import { els } from "./elements.js"
-import { isValidUsername } from "./helper.js"
+import { isValidUsername, updateCharCount } from "./helper.js"
 import { sendMessage } from "./chat.js"
 import { updateUsername, updatePfp } from "./profile.js"
 import { loadClass, createClass, joinClass, deleteClass } from "./classes.js"
@@ -123,6 +123,7 @@ els.userOnboardingCard.addEventListener("click", (event) => {
 
 els.profileButton.addEventListener("click", () => {
   els.usernameInput.value = state.currentUserProfile.username
+  updateCharCount(els.usernameCharCount, els.usernameInput, 50)
   const currentColor = document.querySelector(`input[name="profile_img"][value="${state.currentUserProfile.profile_img}"]`);
   if (currentColor) {
       currentColor.checked = true;
@@ -168,4 +169,8 @@ els.classListContainer.addEventListener("click", (event) => {
   const classId = li.dataset.id
 
   loadClass(classId)
+})
+
+els.usernameInput.addEventListener("input", () => {
+  updateCharCount(els.usernameCharCount, els.usernameInput, 50)
 })

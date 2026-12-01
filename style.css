@@ -434,3 +434,14 @@ body, html{
     overflow: hidden;
     white-space: wrap;
 }
+
+.character-count{
+    font-size: 15px;
+    color: #6c6ca8;
+    align-self: flex-start;
+}
+
+.input-form{
+    display: flex;
+    flex-direction: column;
+}

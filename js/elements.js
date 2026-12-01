@@ -48,5 +48,6 @@ export const els = {
   get userOnboardingCard() { return document.getElementById("user-onboarding"); },
   get accountSetupForm() { return document.getElementById("setup-account-form"); },
   get usernameInput() { return document.getElementById("username-input"); },
-  get profileButton() { return document.getElementById("profile-button"); }
+  get profileButton() { return document.getElementById("profile-button"); },
+  get usernameCharCount() { return document.getElementById("username-character-count")}
 }

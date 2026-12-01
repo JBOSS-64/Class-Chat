@@ -52,3 +52,9 @@ export function isValidUsername(username){
 export function getProfileById(userId){
   return state.profileCache.find(profile => profile.user_id == userId)
 }
+
+export function updateCharCount(displayElement, inputElement, maxCount){
+  let charCount = inputElement.value.length
+  let greaterThanMax = charCount > maxCount
+  displayElement.textContent = `${charCount}/${maxCount}${greaterThanMax ? "     Too long":""}`
+}

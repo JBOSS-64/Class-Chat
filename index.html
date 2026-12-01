@@ -112,7 +112,7 @@
     <div id = "user-onboarding" class = "card">
         <div class = "card-content">
             <h2>Choose your profile picture and username</h2>
-            <form id = "setup-account-form" autocomplete = "off">
+            <form id = "setup-account-form" class = "input-form" autocomplete = "off">
                 <div class = "pfp-picker">
                     <label class = "pfp-option">
                         <input type="radio" name = "profile_img" value = "grey" checked>
@@ -152,6 +152,7 @@
                     </label>
                 </div>
                 <input type="text" placeholder="Username" id = "username-input">
+                <p class = "character-count" id = "username-character-count">0/50</p>
                 <button type="submit">Lets go!</button>
             </form>
         </div>
