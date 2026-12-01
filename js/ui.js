@@ -6,6 +6,7 @@ import { sendMessage } from "./chat.js"
 import { updateUsername, updatePfp } from "./profile.js"
 import { loadClass, createClass, joinClass, deleteClass } from "./classes.js"
 import { addAssignment } from "./assignments.js"
+import { signOut } from "./auth.js"
 
 els.textInput.addEventListener("submit", async (e) => {
   e.preventDefault()
@@ -113,16 +114,19 @@ els.accountSetupForm.addEventListener("submit", async (e) => {
   })
 
   els.cardImg.src = profileImages[newProfileImg]
+  els.profileCard.style = "display:flex"
 });
 
 els.userOnboardingCard.addEventListener("click", (event) => {
   if (event.target == els.userOnboardingCard && state.currentUserProfile.username){
     els.userOnboardingCard.style = "display: none"
+    els.profileCard.style = "display:flex"
   }
 })
 
-els.profileButton.addEventListener("click", () => {
+els.editProfileButton.addEventListener("click", () => {
   els.usernameInput.value = state.currentUserProfile.username
+  els.profileCard.style = "display: none"
   updateCharCount(els.usernameCharCount, els.usernameInput, 50)
   const currentColor = document.querySelector(`input[name="profile_img"][value="${state.currentUserProfile.profile_img}"]`);
   if (currentColor) {
@@ -173,4 +177,19 @@ els.classListContainer.addEventListener("click", (event) => {
 
 els.usernameInput.addEventListener("input", () => {
   updateCharCount(els.usernameCharCount, els.usernameInput, 50)
+})
+
+els.profileButton.addEventListener("click", () => {
+  els.profileCard.style = "display: flex"
+})
+
+els.profileCard.addEventListener("click", (event) => {
+  if (event.target == els.profileCard){
+    els.profileCard.style = "display: none"
+  }
+})
+
+els.signOutButton.addEventListener("click", () => {
+  els.profileCard.style = "display: none"
+  signOut()
 })

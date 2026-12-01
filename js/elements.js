@@ -49,5 +49,8 @@ export const els = {
   get accountSetupForm() { return document.getElementById("setup-account-form"); },
   get usernameInput() { return document.getElementById("username-input"); },
   get profileButton() { return document.getElementById("profile-button"); },
-  get usernameCharCount() { return document.getElementById("username-character-count")}
+  get usernameCharCount() { return document.getElementById("username-character-count")},
+  get profileCard() { return document.getElementById("profile-card")},
+  get editProfileButton() { return document.getElementById("edit-profile-button")},
+  get signOutButton() { return document.getElementById("sign-out-button")}
 }
